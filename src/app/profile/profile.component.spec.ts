@@ -39,6 +39,14 @@ describe('ProfileComponent', () => {
     expect(component.anuncioForm.controls.cidade.errors).toBeNull();
   });
 
+  it('limita a descrição do anúncio a 1200 caracteres', () => {
+    const descricao = component.anuncioForm.controls.descricao;
+    descricao.setValue('a'.repeat(1200));
+    expect(descricao.hasError('maxlength')).toBeFalse();
+    descricao.setValue('a'.repeat(1201));
+    expect(descricao.getError('maxlength')).toEqual({ requiredLength: 1200, actualLength: 1201 });
+  });
+
   describe('autocomplete de cidade', () => {
     beforeEach(() => {
       component.cidades = ['São Paulo', 'Santos', 'Campinas'];

@@ -19,6 +19,7 @@ import { toThumbnailUrl } from '../shared/utils/thumbnail.utils';
 })
 export class ProfileComponent implements OnInit, OnDestroy {
   private readonly allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  readonly limiteDescricao = 1200;
   readonly categoriasAnuncio = ['Tecnologia', 'Móveis', 'Esporte', 'Imóveis', 'Aulas', 'Serviços', 'Produtos', 'Veículos', 'Outros'];
   categoriaAtualLegada: string | null = null;
   currentUser$: Observable<AuthUser | null> = this.authService.currentUser$;
@@ -57,7 +58,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
   anuncioForm = this.fb.group({
     titulo: this.fb.control('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] }),
-    descricao: this.fb.control('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10)] }),
+    descricao: this.fb.control('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), Validators.maxLength(this.limiteDescricao)] }),
     categoria: this.fb.control('', { nonNullable: true, validators: [Validators.required] }),
     uf: this.fb.control('', { nonNullable: true, validators: [Validators.required] }),
     cidade: this.fb.control('', { nonNullable: true, validators: [Validators.required, (control: AbstractControl) => this.cidadeNaListaValidator(control)] }),
