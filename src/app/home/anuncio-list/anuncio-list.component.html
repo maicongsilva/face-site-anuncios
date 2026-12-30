@@ -105,6 +105,10 @@
       </mat-card-content>
       <mat-card-actions class="card-actions">
         <a mat-flat-button color="primary" [routerLink]="['/anuncios', card.id]">Detalhes</a>
+        <button mat-stroked-button color="warn" type="button" *ngIf="isAdmin" (click)="excluirAnuncio(card)" [attr.aria-label]="'Excluir anúncio ' + card.titulo">
+          <mat-icon>delete</mat-icon>
+          Excluir
+        </button>
       </mat-card-actions>
     </mat-card>
   </div>

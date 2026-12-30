@@ -138,7 +138,7 @@ export class AnuncioService {
   }
 
   excluir(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/${id}/admin`);
   }
 
   private normalizePageResponse(response: AnuncioPage | Anuncio[], page: number, size: number): AnuncioPage {

@@ -134,6 +134,27 @@ export class AnuncioListComponent implements OnInit, OnDestroy {
     this[campo] = value ? Number(value) : null;
   }
 
+  get isAdmin(): boolean {
+    return this.authService.getCurrentUser()?.role === 'ADMIN';
+  }
+
+  excluirAnuncio(card: Anuncio & { image: string }): void {
+    if (!card.id) return;
+    const confirmado = window.confirm(`Tem certeza que deseja excluir o anúncio "${card.titulo}"?`);
+    if (!confirmado) return;
+
+    this.anuncioService.excluir(card.id).subscribe({
+      next: () => {
+        this.cards = this.cards.filter((item) => item.id !== card.id);
+        this.totalResultados = Math.max(0, this.totalResultados - 1);
+        this.snack.open('Anúncio excluído com sucesso.', '', { duration: 3000 });
+      },
+      error: () => {
+        this.snack.open('Não foi possível excluir o anúncio.', 'Fechar', { duration: 3000 });
+      }
+    });
+  }
+
   toggleFavorito(card: Anuncio & { image: string }): void {
     if (!this.authService.isLoggedIn()) {
       this.router.navigate(['/login']);

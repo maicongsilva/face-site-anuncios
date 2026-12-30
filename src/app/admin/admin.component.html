@@ -37,6 +37,79 @@
     </div>
   </div>
 
+  <div class="admin-shell" *ngIf="!loading">
+    <mat-card class="manage-card">
+      <div class="manage-header">
+        <div>
+          <h3>Gerenciar anúncios</h3>
+          <p>Exclua anúncios permanentemente. A ação não pode ser desfeita.</p>
+        </div>
+
+        <div class="manage-filters">
+          <button mat-stroked-button type="button" [class.is-active]="somenteAtivos === null" (click)="mudarFiltro(null)">Todos</button>
+          <button mat-stroked-button type="button" [class.is-active]="somenteAtivos === true" (click)="mudarFiltro(true)">Ativos</button>
+          <button mat-stroked-button type="button" [class.is-active]="somenteAtivos === false" (click)="mudarFiltro(false)">Inativos</button>
+        </div>
+      </div>
+
+      <div class="manage-toolbar" *ngIf="!listaLoading">
+        <span class="manage-count">{{ totalElements }} anúncio(s)</span>
+      </div>
+
+      <div class="manage-loading" *ngIf="listaLoading">Carregando anúncios...</div>
+
+      <div class="manage-table-wrap" *ngIf="!listaLoading && anuncios.length > 0">
+        <table class="manage-table">
+          <thead>
+            <tr>
+              <th>Anunciante</th>
+              <th>Título</th>
+              <th>Categoria</th>
+              <th>Localização</th>
+              <th>Preço</th>
+              <th>Criado em</th>
+              <th>Status</th>
+              <th class="manage-actions-col">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of anuncios">
+              <td>
+                <span class="manage-cell-strong">{{ a.anuncianteNome || '—' }}</span>
+                <span class="manage-cell-sub">{{ a.anuncianteEmail || '—' }}</span>
+              </td>
+              <td>{{ a.titulo }}</td>
+              <td>{{ a.categoria }}</td>
+              <td>{{ a.localizacao }}</td>
+              <td>{{ a.preco | precoAnuncio }}</td>
+              <td>{{ a.dataCriacao | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <span class="status-badge" [class.inativo]="!a.ativo">{{ a.ativo ? 'Ativo' : 'Inativo' }}</span>
+              </td>
+              <td class="manage-actions-col">
+                <button mat-raised-button color="warn" type="button"
+                  [disabled]="excluindoId === a.id"
+                  (click)="excluirAnuncio(a)">
+                  {{ excluindoId === a.id ? 'Excluindo...' : 'Excluir' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="manage-empty" *ngIf="!listaLoading && anuncios.length === 0">
+        Nenhum anúncio encontrado com o filtro atual.
+      </div>
+
+      <div class="manage-pagination" *ngIf="!listaLoading && totalPages > 0">
+        <button mat-stroked-button type="button" [disabled]="page === 0" (click)="irParaPagina(-1)">Anterior</button>
+        <span>Página {{ page + 1 }} de {{ totalPages }}</span>
+        <button mat-stroked-button type="button" [disabled]="page >= totalPages - 1" (click)="irParaPagina(1)">Próxima</button>
+      </div>
+    </mat-card>
+  </div>
+
   <div class="admin-shell" *ngIf="feedback && !loading">
     <div class="admin-box">{{ feedback }}</div>
   </div>
