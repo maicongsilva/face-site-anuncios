@@ -9,6 +9,7 @@ export interface Anuncio {
   imagemUrl?: string;
   imagens?: string[];
   favoritado?: boolean;
+  destaque?: boolean;
   totalFavoritos?: number;
   dataCriacao?: string;
   anuncianteId?: number;

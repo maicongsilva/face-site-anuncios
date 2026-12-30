@@ -2,10 +2,40 @@
   <div class="section-header">
     <div>
       <h2>Anúncios em destaque</h2>
-      <p>Explore ofertas reais publicadas pelos usuários da plataforma.</p>
     </div>
-    <div class="market-badge">{{ totalResultados }} resultado(s)</div>
+
+    <div class="destaques-grid" *ngIf="cardsDestaque.length > 0">
+      <a *ngFor="let card of cardsDestaque" [routerLink]="['/anuncios', card.id]" class="card-link">
+        <mat-card class="anuncio-card">
+          <img mat-card-image [src]="card.image" [alt]="card.titulo">
+          <mat-card-content>
+            <h3>{{ card.titulo }}</h3>
+            <p>{{ card.descricao }}</p>
+            <span class="preco">{{ card.preco | precoAnuncio }}</span>
+          </mat-card-content>
+          <mat-card-actions class="card-actions">
+            <a mat-flat-button color="primary" [routerLink]="['/anuncios', card.id]">Detalhes</a>
+            <button mat-stroked-button color="warn" type="button" *ngIf="isAdmin" (click)="excluirAnuncio(card)" [attr.aria-label]="'Excluir anúncio ' + card.titulo">
+              <mat-icon>delete</mat-icon>
+              Excluir
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </a>
+    </div>
+
+    <div class="destaque-vazio" *ngIf="!loading && cardsDestaque.length === 0">
+      Nenhum anúncio em destaque no momento.
+    </div>
   </div>
+
+  <h2>Anúncios</h2>
+    <div class="section-header">
+      <div>
+        <p>Explore ofertas reais publicadas pelos usuários da plataforma.</p>
+      </div>
+      <div class="market-badge">{{ totalResultados }} resultado(s)</div>
+    </div>
 
   <div class="quick-categories">
     <button

@@ -13,6 +13,7 @@ export interface AdminAnuncio {
   preco: number;
   imagemUrl: string | null;
   ativo: boolean;
+  destaque?: boolean;
   dataCriacao: string;
   anuncianteId: number;
   anuncianteNome: string;

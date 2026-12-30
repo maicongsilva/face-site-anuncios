@@ -24,6 +24,7 @@ export class AdminComponent implements OnInit {
   somenteAtivos: boolean | null = null;
   listaLoading = false;
   excluindoId: number | null = null;
+  destacandoId: number | null = null;
 
   constructor(
     private authService: AuthService,
@@ -109,6 +110,25 @@ export class AdminComponent implements OnInit {
       error: () => {
         this.excluindoId = null;
         this.snackBar.open('Não foi possível excluir o anúncio.', 'Fechar', { duration: 3000 });
+      }
+    });
+  }
+
+  alternarDestaque(anuncio: AdminAnuncio): void {
+    if (this.destacandoId !== null) {
+      return;
+    }
+
+    this.destacandoId = anuncio.id;
+    this.adminService.alternarDestaque(anuncio.id, !anuncio.destaque).subscribe({
+      next: () => {
+        this.destacandoId = null;
+        anuncio.destaque = !anuncio.destaque;
+        this.snackBar.open(anuncio.destaque ? 'Anúncio destacado.' : 'Destaque removido.', 'Fechar', { duration: 3000 });
+      },
+      error: () => {
+        this.destacandoId = null;
+        this.snackBar.open('Não foi possível atualizar o destaque.', 'Fechar', { duration: 3000 });
       }
     });
   }

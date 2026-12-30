@@ -103,6 +103,10 @@ export class AnuncioListComponent implements OnInit, OnDestroy {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  get cardsDestaque(): Array<Anuncio & { image: string; isNovo: boolean }> {
+    return this.cards.filter((card) => card.destaque === true);
+  }
+
   get pageButtons(): (number | '...')[] {
     if (this.totalPaginas <= 7) {
       return Array.from({ length: this.totalPaginas }, (_, i) => i);

@@ -92,6 +92,12 @@
                   (click)="excluirAnuncio(a)">
                   {{ excluindoId === a.id ? 'Excluindo...' : 'Excluir' }}
                 </button>
+                <button mat-raised-button type="button"
+                  [class.destacado]="a.destaque"
+                  [disabled]="destacandoId === a.id"
+                  (click)="alternarDestaque(a)">
+                  {{ destacandoId === a.id ? 'Processando...' : a.destaque ? 'Remover destaque' : 'Destacar' }}
+                </button>
               </td>
             </tr>
           </tbody>

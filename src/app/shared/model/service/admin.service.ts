@@ -35,4 +35,8 @@ export class AdminService {
 
     return this.http.get<AdminPage<AdminAnuncio>>(`${this.apiUrl}/anuncios`, { params });
   }
+
+  alternarDestaque(id: number, destaque: boolean): Observable<AdminAnuncio> {
+    return this.http.put<AdminAnuncio>(`${this.apiUrl}/anuncios/${id}/destaque`, { destaque });
+  }
 }

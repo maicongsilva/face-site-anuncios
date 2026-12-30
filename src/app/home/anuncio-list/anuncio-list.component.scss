@@ -461,6 +461,20 @@
   font-weight: 600;
 }
 
+.destaques-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.destaque-vazio {
+  margin-top: 16px;
+  padding: 20px;
+  text-align: center;
+  color: #475569;
+}
+
 @media (max-width: 700px) {
   .section-header {
     flex-direction: column;
